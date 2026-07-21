@@ -1,0 +1,12 @@
+{
+    "id": "ameco'sallusionmod",
+    "name": "Allusion",
+    "author" : ["Ameco-de"],
+    "description" : "A balatro mod made by my awesome self perchance",
+    "prefix" : "allsn",
+    "main_file": "allusion.lua",
+    "badge_colour": "ffff99",
+	"badge_text_colour": "000066",
+    "version": "0.0.1"
+    
+}
