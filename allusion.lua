@@ -7,4 +7,5 @@ SMODS.Atlas({
     })
 
     --#endregion
+assert(SMODS.load_file("src/rarities.lua"))()
 assert(SMODS.load_file("src/jokers.lua"))()

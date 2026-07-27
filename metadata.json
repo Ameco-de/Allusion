@@ -2,11 +2,10 @@
     "id": "ameco'sallusionmod",
     "name": "Allusion",
     "author" : ["Ameco-de"],
-    "description" : "A balatro mod made by my awesome self perchance",
+    "description" : "A requested mod froma  certain someone , all the coding is done by me and all the arts is by @nottaiga on Discord",
     "prefix" : "allsn",
     "main_file": "allusion.lua",
-    "badge_colour": "ffff99",
-	"badge_text_colour": "000066",
+    "badge_colour": "AF719D",
     "version": "0.0.1"
     
 }

@@ -1,3 +1,8 @@
+-- Rounding to decimal point
+function roundToPlaces(num, places)
+    local mult = 10^(places or 0)
+    return math.floor(num * mult + 0.5) / mult
+end
 
 -- Cirno
 SMODS.Joker{
@@ -16,6 +21,7 @@ SMODS.Joker{
         if context.joker_main then
             return {
                 chips =  G.GAME.current_round.hands_left * card.ability.extra.chips,
+                message = localize('k_allsn_funky'), colour = G.C.BLUE
             }
         end
     end
@@ -200,29 +206,504 @@ SMODS.Joker{
     end
 }
 
--- 
+-- Unidentified object
 SMODS.Joker{
     key = "unidentifiedweapon",
     pos = { x = 5, y = 1 },
     atlas = "allusionjokers",
-    rarity = 1,
+    rarity = 2,
     blueprint_compat = true,
-    cost = 3,
+    cost = 8,
 
-    config = { extra = { xmult = 0.2 , xchips = 0.2 , initialmult = 1 }, },
+    config = { extra = { xmult = 0.1 , xchips = 0.1 , initialmult = 1 }, },
     loc_vars = function(self, info_queue, card)
-        return { vars = { card.ability.extra.mult , card.ability.extra.chips } }
+        return { vars = { card.ability.extra.xmult , card.ability.extra.xchips , card.ability.extra.initialmult } }
     end,
     calculate = function(self, card, context)
         if context.joker_main then
             return {
-                xmult = card.ability.extra.initialmult + card.ability.extra.xmult * to_number(G.GAME.hands[context.scoring_name].level),
                 xchips = card.ability.extra.initialmult + card.ability.extra.xchips * to_number(G.GAME.hands[context.scoring_name].level),
+                xmult = card.ability.extra.initialmult + card.ability.extra.xmult * to_number(G.GAME.hands[context.scoring_name].level),
                
             }
         end
     end
 }
+
+-- Tewi
+SMODS.Joker{
+    key = "tewi",
+    pos = { x = 3, y = 0 },
+    atlas = "allusionjokers",
+    rarity = 1,
+    blueprint_compat = true,
+    cost = 4,
+
+    config = { extra = { xscore = 1.5 }, },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.xscore } }
+    end,
+    calculate = function(self, card, context)
+        if context.joker_main and G.GAME.current_round.hands_left == 0 then
+            return {
+                xscore = card.ability.extra.xscore,
+               
+            }
+        end
+    end
+}
+
+-- Carrot neclace
+SMODS.Joker{
+    key = "tewicarrot",
+    pos = { x = 3, y = 1 },
+    atlas = "allusionjokers",
+    rarity = 2,
+    blueprint_compat = true,
+    cost = 7,
+
+    config = { extra = { xscore = 1.3 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.xscore } }
+    end,
+    calculate = function(self, card, context)
+        if context.other_joker and context.other_joker:is_rarity("Common") then
+            return {
+                xscore = card.ability.extra.xscore,
+                message_card = context.other_joker
+            }
+        end
+    end,
+}
+
+-- Koishi
+SMODS.Joker{
+    key = "koishi",
+    pos = { x = 6, y = 0 },
+    atlas = "allusionjokers",
+    rarity = 1,
+    blueprint_compat = true,
+    cost = 5,
+
+    config = { extra = { odds = 2 } },
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = G.P_CENTERS.c_fool
+        local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'allsn_koishi')
+        return { vars = { numerator, denominator } }
+    end,
+
+    calculate = function(self, card, context)
+        if context.setting_blind and # G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit and
+            SMODS.pseudorandom_probability(card, 'allsn_koishi', 1, card.ability.extra.odds) then
+             G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+            G.E_MANAGER:add_event(Event({
+                func = (function()
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            SMODS.add_card {
+                                 key = 'c_fool',
+                            }
+                            G.GAME.consumeable_buffer = 0
+                            return true
+                        end
+                    }))
+                    SMODS.calculate_effect({ message = localize('k_plus_tarot'), colour = G.C.PURPLE },
+                        context.blueprint_card or card)
+                    return true
+                end)
+            }))
+
+        end
+
+    end,
+}
+
+
+-- Closed Third Eye
+SMODS.Joker{
+    key = "closedthirdeye",
+    pos = { x = 6, y = 1 },
+    atlas = "allusionjokers",
+    rarity = 2,
+    blueprint_compat = true,
+    cost = 7,
+
+    config = { extra = { Xchips = 2 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.Xchips } }
+    end,
+    calculate = function(self, card, context)
+        if context.other_consumeable and context.other_consumeable.ability.set == 'Tarot' then
+            return {
+                x_chips = card.ability.extra.Xchips,
+                message_card = context.other_consumeable
+            }
+        end
+    end,
+}
+
+-- Galaxy Collapse
+SMODS.Joker{
+    key = "galaxycollapse",
+    pos = { x = 5, y = 2 },
+    atlas = "allusionjokers",
+    rarity = "allsn_Touhou",
+    blueprint_compat = false,
+    cost = 15,
+
+    config = { extra = { Xlevel = 2} },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.Xlevel } }
+    end,
+    calculate = function(self, card, context)
+        if context.setting_blind and context.blind.boss and not context.blueprint then
+            local _handname, _played = 'High Card', -1
+            for hand_key, hand in pairs(G.GAME.hands) do
+                if hand.played > _played then
+                    _played = hand.played
+                    _handname = hand_key
+                end
+            end
+            local most_played = _handname
+            return {
+                SMODS.upgrade_poker_hands ({hands = {most_played}, level_up = to_number(G.GAME.hands[most_played].level)* (card.ability.extra.Xlevel - 1) , from = card})
+            }
+         end
+    end
+}
+
+
+-- Kero 9 Destiny
+SMODS.Joker{
+    key = "kero_9_destiny",
+    pos = { x = 1, y = 2 },
+    atlas = "allusionjokers",
+    rarity = 3,
+    blueprint_compat = true,
+    cost = 9,
+
+    config = { extra = { repetitions = 1 , Extra = 50 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { math.floor(card.ability.extra.repetitions + G.GAME.dollars * 1 / card.ability.extra.Extra), card.ability.extra.Extra  } }
+    end,
+    calculate = function(self, card, context)
+        if context.repetition and context.cardarea == G.play and context.other_card:get_id() == 9 then
+            return {
+                repetitions = card.ability.extra.repetitions + G.GAME.dollars * 1 / card.ability.extra.Extra 
+
+            }
+        end
+    end,
+}
+
+-- Funky 9
+SMODS.Joker{
+    key = "Funky_9",
+    pos = { x = 0, y = 2 },
+    atlas = "allusionjokers",
+    rarity = 3,
+    blueprint_compat = true,
+    cost = 9,
+
+    config = { extra = { Xchips = 2} },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.Xchips } }
+    end,
+    calculate = function(self, card, context)
+        if context.individual and context.cardarea == G.play and context.other_card:get_id() == 9 then
+            return {
+                xchips = card.ability.extra.Xchips
+            }
+        end
+    end
+}
+
+-- The closed eyes of love
+SMODS.Joker {
+    key = "Closed_Eyes_OF_Love",
+    blueprint_compat = false,
+    atlas = "allusionjokers",
+    rarity = "allsn_Touhou",
+    cost = 15,
+    pos = { x = 6, y = 2 },
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = { key = 'e_negative_consumable', set = 'Edition', config = { extra = 1 } }
+    end,
+    calculate = function(self, card, context)
+        if context.using_consumeable and not context.blueprint and context.consumeable.ability.set == 'Tarot' and context.consumeable.edition == nil then
+            G.E_MANAGER:add_event(Event({
+                func = (function()
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            local c = SMODS.add_card{ edition = "e_negative", set = "Tarot"}
+                            return true
+                        end
+                    }))
+                    SMODS.calculate_effect({ message = localize('k_plus_tarot'), colour = G.C.PURPLE },
+                        context.blueprint_card or card)
+                    return true
+                end)
+            }))
+            return nil, true -- This is for Joker retrigger purposes
+        end
+    end,
+}
+
+
+-- Hakurei Shrine
+SMODS.Joker {
+    key = "Hakurei_Shrine",
+    blueprint_compat = true,
+    atlas = "allusionjokers",
+    rarity = 3,
+    cost = 10,
+    pos = { x = 2, y = 2 },
+
+    config = { extra = { Xmult = 0.2 } },
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = G.P_CENTERS.m_mult
+        return { vars = { card.ability.extra.Xmult } }
+    end,
+    calculate = function(self, card, context)
+        if context.individual and context.cardarea == G.play and SMODS.has_enhancement(context.other_card, 'm_mult') then
+            context.other_card.ability.perma_x_mult = (context.other_card.ability.perma_x_mult or 0) + card.ability.extra.Xmult
+            return {
+                message = localize('k_upgrade_ex'),
+                colour = G.C.MULT
+            }
+        end
+    end,
+
+}
+
+-- Endless Tewi-Ma PArk 
+SMODS.Joker{
+    key = "Endless_Tewi_Ma_Park",
+    pos = { x = 3, y = 2 },
+    atlas = "allusionjokers",
+    rarity = 3,
+    blueprint_compat = true,
+    cost = 8,
+
+    config = { extra = { xscoremod = 0.5  }, },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.xscoremod ,
+         1 + ( G.GAME.current_round.hands_played +  G.GAME.current_round.discards_used )  * card.ability.extra.xscoremod, 
+     } }
+    end,
+    calculate = function(self, card, context)
+        if context.joker_main then
+            return {
+                xscore = 1 + ( G.GAME.current_round.hands_played +  G.GAME.current_round.discards_used )  * card.ability.extra.xscoremod,
+            }
+        end
+    end
+}
+
+-- Satori
+SMODS.Joker{
+    key = "satori",
+    pos = { x = 7, y = 0 },
+    atlas = "allusionjokers",
+    rarity = 1,
+    blueprint_compat = true,
+    cost = 5,
+
+    config = { extra = { odds = 4 } },
+    loc_vars = function(self, info_queue, card)
+        local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'allsn_koishi')
+        return { vars = { numerator, denominator } }
+    end,
+
+    calculate = function(self, card, context)
+        if context.setting_blind and # G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit and
+            SMODS.pseudorandom_probability(card, 'allsn_koishi', 1, card.ability.extra.odds) then
+             G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+            G.E_MANAGER:add_event(Event({
+                func = (function()
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            SMODS.add_card {
+                                 set = 'Spectral',
+                            }
+                            G.GAME.consumeable_buffer = 0
+                            return true
+                        end
+                    }))
+                    SMODS.calculate_effect({ message = localize('k_plus_tarot'), colour = G.C.PURPLE },
+                        context.blueprint_card or card)
+                    return true
+                end)
+            }))
+
+        end
+
+    end,
+}
+
+-- Third Eye
+SMODS.Joker{
+    key = "Third_Eye",
+    pos = { x = 7, y = 1 },
+    atlas = "allusionjokers",
+    rarity = 2,
+    blueprint_compat = true,
+    cost = 7,
+
+    config = { extra = { dollars = 5 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.dollars} }
+    end,
+    calculate = function(self, card, context)
+        if context.other_consumeable and context.other_consumeable.ability.set == 'Spectral' then
+          G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.dollars
+            return {
+                dollars = card.ability.extra.dollars,
+                message_card = context.other_consumeable,
+                func = function() -- This is for timing purposes, it runs after the dollar manipulation
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            G.GAME.dollar_buffer = 0
+                            return true
+                        end
+                    }))
+                end
+            }
+        end
+    end,
+}
+
+-- Third Eye Tango
+SMODS.Joker{
+    key = "Third_Eye_Tango",
+    pos = { x = 7, y = 2 },
+    atlas = "allusionjokers",
+    rarity = "allsn_Touhou",
+    blueprint_compat = true,
+    cost = 15,
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = { key = 'e_negative_consumable', set = 'Edition', config = { extra = 1 } }
+    end,
+
+    calculate = function(self, card, context)
+        if context.setting_blind then
+            G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+            G.E_MANAGER:add_event(Event({
+                func = (function()
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            SMODS.add_card {
+                                set = 'Spectral', 
+                                edition = 'e_negative',
+                            }
+                            G.GAME.consumeable_buffer = 0
+                            return true
+                        end
+                    }))
+                    SMODS.calculate_effect({ message = localize('k_plus_spectral'), colour = G.C.PURPLE },
+                        context.blueprint_card or card)
+                    return true
+                end)
+            }))
+            return nil, true 
+        end
+    end,
+
+}
+
+-- Aleph 0
+SMODS.Joker{
+    key = "Aleph_0",
+    pos = { x = 9, y = 0 },
+    atlas = "allusionjokers",
+    rarity = 3,
+    blueprint_compat = true,
+    cost = 10,
+
+    config = { extra = { Power = 0.25 }, },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { 1 + card.ability.extra.Power} }
+    end,
+    calculate = function(self, card, context)
+        if context.joker_main then
+            return {
+                mult = mult*(mult * card.ability.extra.Power ),
+            }
+        end
+    end
+}
+
+-- Garden of the sun
+SMODS.Joker {
+    key = "Garden_of_sun",
+    atlas = "allusionjokers",
+    blueprint_compat = false,
+    rarity = 3,
+    cost = 4,
+    pos = { x = 8, y = 2 },
+    calculate = function(self, card, context)
+        if context.mod_probability and not context.blueprint then
+            return {
+                numerator = context.numerator * 4
+            }
+        end
+    end,
+
+}
+
+-- Parasol
+SMODS.Joker {
+    key = "Parasol",
+    atlas = "allusionjokers",
+    blueprint_compat = true,
+    rarity = 2,
+    cost = 6,
+    pos = { x = 8, y = 1 },
+    config = { extra = { odds = 1 }, },
+    loc_vars = function(self, info_queue, card)
+        local num, denom = SMODS.get_probability_vars(card, 3, card.ability.extra.odds, 'allsn_Parasol')
+        return { vars = { num, denom ,  math.floor((math.log(1 / num) / math.log(0.5)) + 1) }}
+    end,
+    calculate = function(self, card, context)
+        if context.repetition and context.cardarea == G.play and context.other_card == context.scoring_hand[1]  then
+            local count = 1
+            local R = 0
+            while SMODS.pseudorandom_probability(card, 'allsn_Parasol', 3, count) do
+                count = count * 2
+                R = R + 1
+            end
+            return {
+                repetitions = R,
+            }
+        end
+    end,
+}
+
+-- Yuuka
+SMODS.Joker {
+    key = "Yuuka",
+    atlas = "allusionjokers",
+    blueprint_compat = false,
+    rarity = 1,
+    cost = 4,
+    pos = { x = 8, y = 0 },
+    calculate = function(self, card, context)
+        if context.mod_probability and not context.blueprint then
+            return {
+                numerator = context.numerator + 1
+            }
+        end
+    end,
+
+}
+
+
+
+
+
+
+
+
 
 
 

@@ -3,23 +3,6 @@ version = "1.0.0"
 dump_lua = true
 priority = 214748364
 
-[[patches]]
-[patches.pattern]
-target = '=[SMODS Multiplayer "core.lua"]'
-pattern = 'MP.load_mp_dir("gamemodes")'
-position = "after"
-payload = '''
-do -- All in Jest multiplayer patch 
-  if next(SMODS.find_mod("allinjest")) then
-    for _, t in ipairs({MP.Gamemodes.gamemode_mp_attrition, MP.Gamemodes.gamemode_mp_showdown}) do
-      table.insert(t.reworked_jokers, "j_aij_mp_blind_drawn")
-    end
-    sendDebugMessage(tprint(MP.Gamemodes.gamemode_mp_attrition), "AIJ")
-  end
-end -- End of All in Jest multiplayer patch
-'''
-match_indent = true 
-
 # Multiplayer Blind Drawn (1/5)
 # Hide's nemesis' score
 # G.FUNCS.multiplayer_blind_chip_UI_scale()
