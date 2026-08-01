@@ -328,7 +328,7 @@ SMODS.Joker{
     blueprint_compat = true,
     cost = 7,
 
-    config = { extra = { Xchips = 2 } },
+    config = { extra = { Xchips = 1.5 } },
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.Xchips } }
     end,
@@ -382,7 +382,7 @@ SMODS.Joker{
     blueprint_compat = true,
     cost = 9,
 
-    config = { extra = { repetitions = 1 , Extra = 50 } },
+    config = { extra = { repetitions = 1 , Extra = 90 } },
     loc_vars = function(self, info_queue, card)
         return { vars = { math.floor(card.ability.extra.repetitions + G.GAME.dollars * 1 / card.ability.extra.Extra), card.ability.extra.Extra  } }
     end,
@@ -459,7 +459,7 @@ SMODS.Joker {
     cost = 10,
     pos = { x = 2, y = 2 },
 
-    config = { extra = { Xmult = 0.2 } },
+    config = { extra = { Xmult = 0.1 } },
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue + 1] = G.P_CENTERS.m_mult
         return { vars = { card.ability.extra.Xmult } }
@@ -507,7 +507,7 @@ SMODS.Joker{
     atlas = "allusionjokers",
     rarity = 1,
     blueprint_compat = true,
-    cost = 5,
+    cost = 15,
 
     config = { extra = { odds = 4 } },
     loc_vars = function(self, info_queue, card)
@@ -697,14 +697,37 @@ SMODS.Joker {
 
 }
 
+-- The ice fairy
+SMODS.Joker {
+    key = "The_Ice_Fairy",
+    atlas = "allusionjokers",
+    blueprint_compat = true,
+    rarity = "allsn_Touhou",
+    cost = 4,
+    pos = { x = 0, y = 3 },
+    config = { extra = { chips = 0, chip_mod = 9 , convert = 1 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.chips, card.ability.extra.chip_mod , card.ability.extra.convert, (1 + card.ability.extra.chips *( card.ability.extra.convert / 100))} }
+    end,
+    calculate = function(self, card, context)
+        if context.individual and context.cardarea == G.play and context.other_card:get_id() == 9 and not context.blueprint then
+            card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chip_mod
+
+            return {
+                message = localize('k_allsn_funky'),
+                colour = G.C.CHIPS,
+                message_card = card
+            }
+        end
+        if context.joker_main then
+            return {
+                chips = card.ability.extra.chips,
+                xchips =  (1 + card.ability.extra.chips *(card.ability.extra.convert / 100))
+            }
+        end
+    end,
+
+}
 
 
-
-
-
-
-
-
-
-
-
+  

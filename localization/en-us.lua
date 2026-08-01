@@ -240,7 +240,30 @@ return {
                     "{C:green,E:1,S:1.1}probabilities",
                     "{C:inactive}(ex: {C:green}2 in 4{C:inactive} -> {C:green}3 in 4{C:inactive})",
                 },
+
+                
             },
+                j_allsn_The_Ice_Fairy= {
+                name = "{C:dark_edition}The Ice Faiy",
+                text = {
+                    {
+                        "The Ice Fairy gains",
+                        "{C:chips}+#2#{} Chips when each",
+                        "played {C:attention}9{} is scored",
+                        "{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)",
+                    },{
+                        "Converts {C:attention}#3#% {}of",
+                        "currrent {C:chips}Chips {}into {X:chips,C:white}Xchips",
+                        "{C:inactive}(Currently {X:chips,C:white}X#4# {C:inactive} Chips )"
+
+                    }
+                },
+
+                
+            },
+
+            
+
 
 
 
