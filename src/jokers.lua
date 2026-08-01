@@ -4,6 +4,7 @@ function roundToPlaces(num, places)
     return math.floor(num * mult + 0.5) / mult
 end
 
+
 -- Cirno
 SMODS.Joker{
     key = "cirno",
@@ -701,7 +702,7 @@ SMODS.Joker {
 SMODS.Joker {
     key = "The_Ice_Fairy",
     atlas = "allusionjokers",
-    blueprint_compat = true,
+    blueprint_compat = true ,
     rarity = "allsn_Touhou",
     cost = 4,
     pos = { x = 0, y = 3 },
@@ -729,5 +730,99 @@ SMODS.Joker {
 
 }
 
+-- Sakuya
+SMODS.Joker {
+    key = "Sakuya",
+    blueprint_compat = true,
+    atlas = "allusionjokers",
+    rarity = 1,
+    cost = 5,
+    pos = { x = 4, y = 0 },
+    
 
-  
+    config = { extra = { mult = 5 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.mult} }
+    end,
+    calculate = function(self, card, context)
+        if context.individual and context.cardarea == G.play and next(SMODS.get_enhancements(context.other_card)) ~= nil then
+            return {
+                mult = card.ability.extra.mult
+               
+            }
+        end
+    end,
+
+}
+
+-- Maids Knives
+SMODS.Joker {
+    key = "Maids_Knives",
+    blueprint_compat = false,
+    atlas = "allusionjokers",
+    rarity = 2,
+    cost = 6,
+    pos = { x = 4, y = 1 },
+    calculate = function(self, card, context)
+        if context.destroy_card and not context.blueprint then
+            if #context.full_hand == 1 and context.destroy_card == context.full_hand[1] and next(SMODS.get_enhancements(context.full_hand[1])) ~= nil and G.GAME.current_round.hands_played == 0 then  
+                local random_edition = SMODS.poll_edition { key = "modprefix_seed", guaranteed = true }
+                local random_seal = SMODS.poll_seal {key = "modprefix_seed", guaranteed = true}
+                G.E_MANAGER:add_event(Event({
+                    func = (function()
+                        SMODS.add_card {
+                            set = 'Base',
+                            edition = random_edition,
+                            seal = random_seal
+                            
+                        }
+                        return true
+                    end)
+                }))
+                return {
+                    message = localize('k_allsn_enhanced'),
+                    colour = G.C.SECONDARY_SET.Enhanced,
+                    remove = true,
+                }
+            end
+        end
+    end,
+}
+
+-- Knights Of Nights
+SMODS.Joker {
+    key = "Knights_Of_Nights",
+    blueprint_compat = true,
+    atlas = "allusionjokers",
+    rarity = 3,
+    cost = 10,
+    pos = { x = 4, y = 2 },
+    calculate = function(self, card, context)
+        if context.before and not context.blueprint then
+            for _, scored_card in ipairs(context.scoring_hand) do
+                if next(SMODS.get_enhancements(scored_card)) == nil then
+                    local random_enhancement = SMODS.poll_enhancement {key = "modprefix_seed", guaranteed = true} 
+                    scored_card:set_ability(random_enhancement, nil, true)
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            scored_card:juice_up()
+                            return true
+                        end
+                    }))
+                end
+                
+            end
+          
+            return {
+                message = localize('k_allsn_enhanced'),
+                colour = G.C.SECONDARY_SET.Enhanced,
+            }
+            
+        end
+    end
+}
+
+
+
+
+

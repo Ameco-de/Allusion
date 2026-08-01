@@ -145,7 +145,7 @@ return {
                 name = "Hakurei Shrine",
                 text = {
                     "Scored cards with",
-                    "{C:mult}Mult {C:attention}Enhancment {}gain",
+                    "{C:mult}Mult {C:enhanced}Enhancment {}gain",
                     "permanent {X:mult,C:white}X#1# {} Mult",
                 },
             },
@@ -254,9 +254,46 @@ return {
                     },{
                         "Converts {C:attention}#3#% {}of",
                         "currrent {C:chips}Chips {}into {X:chips,C:white}Xchips",
-                        "{C:inactive}(Currently {X:chips,C:white}X#4# {C:inactive} Chips )"
+                        "{C:inactive}(Currently {X:chips,C:white}X#4# {C:inactive} Chips)"
 
                     }
+                },
+
+                
+            },
+
+             j_allsn_Sakuya= {
+                name = "Sakuya",
+                text = {
+                    "Played card with",
+                    "{C:enhanced}Enhancement{} gives",
+                    "{C:mult}+#1# {}Mult each"
+                
+                },
+
+                
+            },
+
+              j_allsn_Maids_Knives= {
+                name = "Maid Knives",
+                text = {
+                    "If {C:attention}first played card{} is",
+                    "a single {C:enhanced}Enhanced card",
+                    "destroy it and Add a random",
+                    "playing card with a random",
+                    "{x:black,C:edition}Edition {}and {C:attention}seal",
+                
+                },
+
+                
+            },
+                j_allsn_Knights_Of_Nights= {
+                name = "Knights Of Nights",
+                text = {
+                    "All played {C:attention}base{} cards",
+                    "get a random {C:enhanced}Enhancement",
+                    "when scored",
+                
                 },
 
                 
@@ -274,6 +311,7 @@ return {
             k_allsn_touhou = "Touhou",
             k_allsn_funky = 'Funky',
             k_allsn_aleph = 'Aleph-0',
+            k_allsn_enhanced = "Enhanced",
 
         },
         labels = {
