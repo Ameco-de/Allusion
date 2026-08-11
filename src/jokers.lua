@@ -822,6 +822,45 @@ SMODS.Joker {
     end
 }
 
+-- RAyvenz Alcario
+SMODS.Joker {
+    key = "RV",
+    blueprint_compat = true,
+    atlas = "allusionjokers",
+    rarity = "allsn_Bisakol",
+    cost = 10,
+    pos = { x = 9, y = 1 },
+    config = { extra = { retriggers = 1 }},
+    loc_vars = function(self, info_queue, card)
+		return { vars = { card.ability.extra.retriggers } }
+	end,
+    print ("S"),
+	calculate = function(self, card, context)
+        print ("DADA")
+		if context.retrigger_joker_check then
+            print ("DA")
+            local my_pos = nil
+            for i = 1, #G.jokers.cards do
+                if G.jokers.cards[i] == card then
+                    my_pos = i
+                    break
+                end
+            end
+            print (my_pos)
+			if context.other_card == G.jokers.cards[my_pos + 1] or context.other_card == G.jokers.cards[my_pos - 1] then
+                print ("works")
+				return {
+					message = localize("k_allsn_putangina"),
+                    print("Q"),
+					repetitions = 1,
+					card = card,
+				}
+			else
+				return nil, true
+			end
+		end
+	end,
+}
 
 
 

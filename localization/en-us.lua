@@ -299,6 +299,24 @@ return {
                 
             },
 
+                j_allsn_RV= {
+                name = "Rayvenz Alcario",
+                text = {
+                    {      
+                        "{C:attention}Retrigger {}the",
+                        "{C:attention}adjacent {}jokers",
+                    },{
+                        "{C:inactive}Kopal ka talaga",
+                        "{C:inactive}Putanginamo"
+
+                    }
+                    
+                }
+                    
+
+                
+            },
+
             
 
 
@@ -309,13 +327,16 @@ return {
     misc = {
         dictionary = {
             k_allsn_touhou = "Touhou",
+            k_allsn_bisakol = "Bisakol",
             k_allsn_funky = 'Funky',
             k_allsn_aleph = 'Aleph-0',
             k_allsn_enhanced = "Enhanced",
+            k_allsn_putangina ='Putangina'
 
         },
         labels = {
             allsn_touhou = "Touhou",
+            allsn_bisakol = "Bisakol",
 
         },
     }
