@@ -1,11 +1,11 @@
 {
     "id": "ameco'sallusionmod",
     "name": "Allusion",
-    "author" : ["Ameco-de"],
-    "description" : "A requested mod froma  certain someone , all the coding is done by me and all the arts is by @nottaiga on Discord",
-    "prefix" : "allsn",
+    "author": ["Ameco-de"],
+    "description": "A requested mod from a certain someone, all the coding is done by me and all the arts is by @nottaiga on Discord",
+    "prefix": "allsn",
     "main_file": "allusion.lua",
     "badge_colour": "AF719D",
+    "badge_shader": "allsn_badge_bg",
     "version": "0.0.1"
-    
 }

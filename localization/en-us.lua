@@ -4,23 +4,26 @@ return {
             j_allsn_cirno = {
                 name = "Cirno",
                 text = {
-                    "Cirno gives you a funky {C:chips}+#1# {}Chips",
-                    "for each remaining {C:attention}hands"
+                    "Cirno gives you a",
+                    "funky {C:chips}+#1# {}Chips for",
+                    "each remaining {C:attention}hands"
                 },
 
             },
             j_allsn_suwako = {
                 name = "Suwako",
                 text = {
-                    "At the end of the round give {C:money}$#1#",
-                    "for each remanining {C:attention}hands"
+                    "At the end of the round",
+                    "give {C:money}$#1#{} for",
+                    "each remanining {C:attention}hands"
                 },
             },
             j_allsn_reimu = {
                 name = "Reimu",
                 text = {
                     "Reimu gives {C:mult}+#1# {]Mult",
-                    "for each remaining {C:attention}hands"
+                    "for each",
+                    "remaining {C:attention}hands"
                 },
             },
 
@@ -311,10 +314,362 @@ return {
 
                     }
                     
-                }
-                    
-
+                }            
                 
+            },
+                j_allsn_Lily_Padding = {
+                name = "Lovely Pad",
+                text = {
+                    {      
+                        "Gain {C:money}$#2# {C:inactive}at the",
+                        "{C:attention}end of round",
+                    },{
+                        "{C:attention}Skipping{} a {C:attention}Blind",
+                        "adds the money gained by {C:money}$3"
+
+                    }
+                    
+                }   
+                
+            },
+
+            j_allsn_Takane = {
+                name = "Takane",
+                text = {
+                    
+                    "When {C:attention}Blind{} is selected,",
+                    "If you have more than {C:money}$2{},",
+                    "Reduce {C:money}$2{} and gain {C:attention}1{} free {C:green}Reroll",
+                    "{C:inactive}(Currently has {C:attention}[#1#]{C:inactive} Free Rerolls)"
+            
+                    
+                }   
+                
+            },
+
+            j_allsn_Kappa_Business = {
+                name = "Kappa Business",
+                text = {
+                    
+                    "When {C:attention}Blind{} is selected,",
+                    "If you have more than {C:money}$#3#{},",
+                    "Reduce {C:money}$#3#{} and gain {X:mult,C:white}X#2#",
+                    "{C:inactive}(Currently {X:mult,C:white}X#1# {C:inactive} Mult)"
+            
+                    
+                }   
+                
+            },
+
+             j_allsn_HT_kappgrade = {
+                name = "High-Tech Kappgrade",
+                text = {
+                    {
+                        "Upgrade your {C:attention}first played{} card",
+                        "Based on the list below"
+                    },{
+                        "     Base Card  -> Add {C:enhanced}Enhancement{}",
+                        "  Enhanced Card  -> Add {C:dark_edition}Edition{}      ",
+                        "Edition & Enhanced -> Add {C:attention}Seal{}          "
+
+                    }
+                    
+                }   
+                
+            },
+
+             j_allsn_Nitori = {
+                name = "Nitori",
+                text = {
+                    
+                    "Every {C:attention}#2#th{} {C:red}discard",
+                    "Destroy that card and replace it",
+                    "with Random {C:enhanced}Enhanced{} Card",
+                    "{C:inactive}(Currently [#1#] Discards)"
+            
+                    
+                }   
+                
+            },
+
+            j_allsn_Hina = {
+                name = "Hina",
+                text = {    
+                    "Gain {C:mult}+#1#{} Mult but",
+                    "{C:green}+#2#{} denominator" ,
+                    "to all {C:attention}listed",
+                    "{C:green,E:1,S:1.1}probabilities",
+                    "{C:inactive}(ex: {C:green}1 in 2{C:inactive} -> {C:green}1 in 4{C:inactive})",
+            
+                    
+                }   
+                
+            },
+
+            j_allsn_Stacking_Misfortune = {
+                name = "Stacking Misfortune",
+                text = {    
+                    "This Joker gains {X:mult,C:white}X#2#{} Mult",
+                    "Everytime a {C:green,E:1,S:1.1}probability" ,
+                    "{C:red}failed{} to trigger",
+                    "{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+            
+
+                }   
+                
+            },
+
+            j_allsn_Aquatic_Engineer = {
+                name = "Aquatic Engineer",
+                text = {    
+                    "{C:red}Destroyed{} Playing Cards have",
+                    "{C:green}#1# in #2#{} chance to {C:attention}be copied{},",
+                    "and added back to hand",
+                }   
+                
+            },
+
+            j_allsn_Flandre = {
+                name = "Flandre",
+                text = {    
+                    "Gain {C:mult}+#2#{} Mult",
+                    "Whenever a Playing",
+                    "Card is {C:red}Destroyed",
+                    "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult)"
+                }   
+                
+            },
+
+            j_allsn_Mysterious_Bat_Wings = {
+                name = "Mysterious Bat Wings",
+                text = {
+                    "{C:red}Destroy{} the first",
+                    "{C:attention}3{} discarded {V:1}#2#{} card,",
+                    "Every Round",
+                    "suit changes every round",
+                    "{C:inactive}(Currently have {C:attention}[#1#]{C:inactive} Uses)"
+                },
+            },
+
+            j_allsn_UN_Owen = {
+                name = "U.N Owen",
+                text = {    
+                    {
+                        "Gain Random {C:attention} Stats",
+                        "Whenever a Playing",
+                        "Card is {C:red}Destroyed",
+                    },{
+                        "{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+                        "{C:inactive}(Currently {X:chips,C:white}X#2#{C:inactive} Chips)",
+                        "{C:inactive}(Currently {X:purple,C:white}X#3#{C:inactive} Score)",
+                        "{C:inactive}(Currently {C:money}$#4#{C:inactive} Dollars)",
+                    }
+                }   
+                
+            },
+
+            j_allsn_Chimata = {
+                name = "Chimata",
+                text = {
+                    "This Joker Gain",
+                    "{C:money}$#1#{} Sell value for",
+                    "every {C:green}Rerolls",
+                },
+            },
+            j_allsn_Rainbow_Market = {
+                name = "Rainbow Market",
+                text = {
+                    "{C:attention}All{} owned Jokers Gain",
+                    "{C:money}$#1#{} Sell value for",
+                    "every time another",
+                    "Joker is {C:attention}sold"
+                },
+            },
+
+            j_allsn_Where_Is_That_Bustling_Marketplace = {
+                name = "Where Is That Bustling Marketplace",
+                text = {
+                    {
+                        "This Joker Gain",
+                        "{C:money}$#1#{} Sell value at",
+                        "the {C:attention}End of Round",
+                    },{
+                        "Upon selling this Joker",
+                        "Increase {C:attention}values{} of the",
+                        "Joker on the right by",
+                        "{X:dark_edition,C:white}#2#%{} for every",
+                        "{C:money}$1{C:money} Sell value{} this Joker",
+                        "Currently Have",
+                        "{C:inactive}(Currently {X:dark_edition,C:white} #3#%{C:inactive} Increase)"
+                    }
+                },
+            },
+
+             j_allsn_Clubs_Are_Scary = {
+                name = "Clubs Are Scary",
+                text = {
+                    "Gain {C:mult}+#2#{} Mult per ",
+                    "{C:attention}consecutive{} scored card ",
+                    "that isnt a {C:clubs}Club",
+                    "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult)"
+                },
+            },
+            
+            j_allsn_Joon = {
+                name = "Joon",
+                text = {
+                    "Gain {C:mult}+#2#{} Mult",
+                    "for {C:attention}every{} purchase",
+                    "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult)"
+                },
+            },
+
+            j_allsn_Folding_Fan = {
+                name = "Feathered Folding Fan",
+                text = {
+                    "{C:attention}Transfer{} the {C:money}cost{} of cards",
+                    "{C:attention}bought{} from the shop to the",
+                    "{C:money}sell value{} of the Joker to the {C:attention}left{}",
+                    "{C:inactive,s:0.8}(Sets the bought card's sell value to $0){}"
+                },
+            },
+
+            j_allsn_Egoistic_Flowers_Joon = {
+                name = {
+                    "Egoistic Flowers",
+                    "{C:attention}(Joon)"
+                },
+                text = {
+                    "Every owned Joker",
+                    "gives {X:mult,C:white}Xmult",
+                    "depending on their",
+                    "{C:money}Sell Cost"
+                },
+            },
+            
+            j_allsn_All_Seeing_Eye = {
+                name = "All Seeing Eye",
+                text = {
+                    {
+                        "Shows the next",
+                        "{C:attention}10{} cards in",
+                        "Deck"
+                    },{
+                        "{V:1}#1#{}{V:2}#2#{}{V:3}#3#{}{V:4}#4#{}",
+                        "{V:5}#5#{}{V:6}#6#{}{V:7}#7#{}{V:8}#8#{}",
+                        "{V:9}#9#{}{V:10}#10#{}{V:11}#11#{}{V:12}#12#{}",
+                        "{V:13}#13#{}{V:14}#14#{}{V:15}#15#{}{V:16}#16#{}",
+                        "{V:17}#17#{}{V:18}#18#{}{V:19}#19#{}{V:20}#20#{}",
+                        "{V:21}#21#{}{V:22}#22#{}{V:23}#23#{}{V:24}#24#{}",
+                        "{V:25}#25#{}{V:26}#26#{}{V:27}#27#{}{V:28}#28#{}",
+                        "{V:29}#29#{}{V:30}#30#{}{V:31}#31#{}{V:32}#32#{}",
+                        "{V:33}#33#{}{V:34}#34#{}{V:35}#35#{}{V:36}#36#{}",
+                        "{V:37}#37#{}{V:38}#38#{}{V:39}#39#{}{V:40}#40#{}"
+                    }   
+                },
+            },
+            
+            j_allsn_Fortune_Bunny = {
+                name = "Fortune Bunny",
+                text = {
+                    "{C:green}#1# in #2#{} to",
+                    "turn {C:attention}Scored{} card",
+                    "into {C:attention}Lucky Card",
+                },
+            },
+
+            j_allsn_DSOF = {
+                name = "{C:dark_edition}Dark Side Of Fate",
+                text = {
+                    "{C:attention}Retrigger{} adjecent Jokers",
+                    "{C:attention}#3#{} times, but has",
+                    "{C:green}#1# in #2#{} chance to stop ",
+                    "each retriggers",
+                    "{C:inactive,s:0.8}Will retrigger atleast 1 time"
+                },
+            },
+
+            j_allsn_Heian_Alien = {
+                name = "Heian Alien",
+                text = {
+                    "{C:planet}+#1#{} level to",
+                    "{C:attention}most played{} poker hand",
+                    "When selling any",
+                    "{C:planet}Planet{} cards"
+
+                },
+            },
+
+            j_allsn_Hartmans_Youkai_Girl = {
+                name = "Hartmann's Youkai Girl",
+                text = {
+                    "{C:dark_edition}Double{} the {C:attention}values",
+                    "of all {C:tarot}Tarot{} Cards"
+                },
+            },
+            j_allsn_Shion = {
+                name = "Shion",
+                text = {
+                    "{C:chips}+100{} Chips",
+                    "{C:chips}-1{} Chips for every",
+                    "{C:money}Dollars{} you have",
+                    "{C:inactive}(Currently{C:chips} +#1#{} Chips)"
+                    
+                    
+                },
+            },
+
+            j_allsn_Oops_Bad_Luck= {
+                name = "Oops! Bad Luck",
+                text = {
+                    "{X:green,C:white}X#1#{} denominator",
+                    "to all {C:attention}listed",
+                    "{C:green,E:1,S:1.1}probabilities",
+                    "{C:inactive}(ex: {C:green}1 in 2{C:inactive} -> {C:green}1 in 4{C:inactive})"
+                },
+            },
+
+             j_allsn_God_Of_Poverty= {
+                name = {
+                    "Egoistic Flowers",
+                    "{C:chips}(Shion)"
+                },
+                text = {
+                    "{C:attention}Retrigger{} hand held",
+                    "abilities {C:attention}#1#{} times when",
+                    "you have less than {C:money}$10",
+                },
+
+            
+            },
+
+            j_allsn_Momoyo = {
+                name = "Momoyo",
+                text = {
+                    "{C:attention}Retrigger{} played",
+                    "{C:attention}Stone{} Cards",
+                },
+            },
+
+            j_allsn_Mine_Buster= {
+                name = "Mine Buster",
+                text = {
+                    "{C:attention}Stone{} cards have",
+                    "{C:green} #1# in #2#{} chance to",
+                    "give {C:money}$#3#",
+                },
+            },
+
+             j_allsn_Dragon_King_Slaying_Princess= {
+                name = {
+                    "Dragon King",
+                    "Slaying Princess"
+                },
+                text = {
+                    "{C:attention}Stone{} cards gives",
+                    "{C:attention}#1#%{} of {C:chips}Chips",
+                    "into {X:chips,C:white}XChips",
+                },
             },
 
             
@@ -331,11 +686,14 @@ return {
             k_allsn_funky = 'Funky',
             k_allsn_aleph = 'Aleph-0',
             k_allsn_enhanced = "Enhanced",
-            k_allsn_putangina ='Putangina'
+            k_allsn_putangina ='Putangina',
+            k_allsn_kero = "KERO!",
+            k_allsn_kappa = "KAPPA ~",
+            k_allsn_misfortune = "Bad Luck~"
 
         },
         labels = {
-            allsn_touhou = "Touhou",
+            allsn_scarce = "Scarce",
             allsn_bisakol = "Bisakol",
 
         },
